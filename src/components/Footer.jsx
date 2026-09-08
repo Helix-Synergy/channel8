@@ -1,20 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, Youtube, Facebook, Mail, MapPin, Phone, Linkedin, Users } from 'lucide-react';
+import { Instagram, Youtube, Facebook, Mail, MapPin, Phone, Users } from 'lucide-react';
 import API_BASE_URL from '../config';
-
-const XLogo = ({ size = 18, className }) => (
-    <svg
-        width={size}
-        height={size}
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        className={className}
-        xmlns="http://www.w3.org/2000/svg"
-    >
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231h0.001ZM17.086 19.77h1.018L7.006 4.195H5.914l11.172 15.575H17.086Z"></path>
-    </svg>
-);
+import dpiitLogo from '../assets/DPIIT lOGO.png';
+import msmeLogo from '../assets/MSME Logo.png';
 
 const Footer = () => {
     const [totalVisitors, setTotalVisitors] = useState(0);
@@ -25,7 +14,7 @@ const Footer = () => {
             try {
                 const hasVisited = sessionStorage.getItem('hasVisited');
                 let endpoint = `${API_BASE_URL}/visitors/count`; // default to just fetch count
-                
+
                 if (!hasVisited) {
                     endpoint = `${API_BASE_URL}/visitors`; // increment if new session
                 }
@@ -33,7 +22,7 @@ const Footer = () => {
                 const response = await fetch(endpoint);
                 const data = await response.json();
                 setTotalVisitors(data.totalVisitors);
-                
+
                 if (!hasVisited && data.totalVisitors > 0) {
                     sessionStorage.setItem('hasVisited', 'true');
                 }
@@ -56,16 +45,20 @@ const Footer = () => {
                     </p>
                     <div className="flex gap-4">
                         {[
+                            { Icon: Facebook, href: "https://www.facebook.com/profile.php?id=61583259411504" },
                             { Icon: Youtube, href: "https://www.youtube.com/@Channel8network" },
-                            { Icon: XLogo, href: "https://x.com/Channel8Network" },
-                            { Icon: Instagram, href: "https://www.instagram.com/channel8_network/" },
-                            { Icon: Linkedin, href: "https://www.linkedin.com/in/channel-8-network-b43385395/" },
-                            { Icon: Facebook, href: "https://www.facebook.com/profile.php?id=61583259411504" }
+                            { Icon: Instagram, href: "https://www.instagram.com/channel8_network/" }
                         ].map(({ Icon, href }, i) => (
                             <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-teal-500 text-navy-900 flex items-center justify-center hover:bg-white/5 hover:text-white transition-all">
                                 <Icon size={18} />
                             </a>
                         ))}
+                    </div>
+
+                    <div className="mt-8 flex items-center gap-6 p-4 bg-white/5 rounded-xl border border-white/10 w-fit">
+                        <img src={dpiitLogo} alt="DPIIT Logo" className="h-10 object-contain" />
+                        <div className="w-px h-10 bg-white/10"></div>
+                        <img src={msmeLogo} alt="MSME Logo" className="h-10 object-contain" />
                     </div>
                 </div>
 
@@ -94,7 +87,7 @@ const Footer = () => {
                     <h3 className="text-white font-bold mb-4">Contact</h3>
                     <ul className="space-y-3 text-sm">
                         <li className="flex items-center gap-3"><Mail size={16} /> hello@channel8network.online</li>
-                        <li className="flex items-center gap-3"><Phone size={16} /> 7075 782 798</li>
+                        <li className="flex items-center gap-3"><Phone size={16} /> +91 7075 782 798</li>
                         <li className="flex items-start gap-3"><MapPin size={16} className="mt-1 flex-shrink-0" /> <span>Mahaveer Radiance, Near Madhapur metro station, CBI Colony, Hyderabad, Telangana 500081</span></li>
                     </ul>
                 </div>
